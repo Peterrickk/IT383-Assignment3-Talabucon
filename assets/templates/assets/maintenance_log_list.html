@@ -1,0 +1,75 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+    <h1>Maintenance Logs</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Asset Name</th>
+                <th>Service Date</th>
+                <th>Description</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.asset.name }}</td>
+                <td>{{ log.service_date }}</td>
+                <td>{{ log.description }}</td>
+                <td>${{ log.cost }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if is_paginated %}
+    <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page=1">« First</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+            <a class="page-link">« First</a>
+        </li>
+        <li class="page-item disabled">
+            <a class="page-link">Previous</a>
+        </li>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+        {% if page_obj.number == num %}
+            <li class="page-item active">
+            <a class="page-link">{{ num }}</a>
+            </li>
+        {% else %}
+            <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+        {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ paginator.num_pages }}">Last »</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+            <a class="page-link">Next</a>
+        </li>
+        <li class="page-item disabled">
+            <a class="page-link">Last »</a>
+        </li>
+        {% endif %}
+    </ul>
+    </nav>
+    {% endif %}
+{% endblock %}
